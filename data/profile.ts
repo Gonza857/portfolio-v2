@@ -23,8 +23,8 @@ export const profileData: {
     name: "Gonzalo Ramos",
     social: {
         github: "https://github.com/Gonza857",
-        linkedin: "https://linkedin.com", // TODO: Reemplazar con tu URL real de LinkedIn
-        email: "tu@email.com", // TODO: Reemplazar con tu email real
+        linkedin: "https://www.linkedin.com/in/gonzaloramos-webdev/",
+        email: "gonzaloalexramos@gmail.com",
     },
     cv: {
         es: "/CV--RAMOS-GONZALO-ES.pdf",
