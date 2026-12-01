@@ -1,46 +1,43 @@
 import type React from "react"
-import type {Metadata} from "next"
-import {Geist, Geist_Mono} from "next/font/google"
+import type { Metadata } from "next"
+import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
-import {Navbar} from "@/components/navbar"
+import { Navbar } from "@/components/navbar"
 
-const _geist = Geist({subsets: ["latin"]})
-const _geistMono = Geist_Mono({subsets: ["latin"]})
+const geistSans = Geist({
+    variable: "--font-geist-sans",
+    subsets: ["latin"],
+})
+
+const geistMono = Geist_Mono({
+    variable: "--font-geist-mono",
+    subsets: ["latin"],
+})
 
 export const metadata: Metadata = {
-    title: "Portfolio - Desarrollador",
-    description: "Mi portfolio profesional - Full Stack Developer",
-    icons: {
-        icon: [
-            {
-                url: "/icon-light-32x32.png",
-                media: "(prefers-color-scheme: light)",
-            },
-            {
-                url: "/icon-dark-32x32.png",
-                media: "(prefers-color-scheme: dark)",
-            },
-            {
-                url: "/icon.svg",
-                type: "image/svg+xml",
-            },
-        ],
-        apple: "/apple-icon.png",
+    title: "Gonzalo Ramos | Full Stack Developer",
+    description:
+        "Portfolio profesional de Gonzalo Ramos — Full Stack Developer con foco en desarrollo backend (Java, Spring Boot, .NET, Next.js, TypeScript).",
+    openGraph: {
+        title: "Gonzalo Ramos | Full Stack Developer",
+        description:
+            "Aplicaciones web modernas, accesibles y funcionales con foco en desarrollo backend.",
+        type: "website",
+        locale: "es_AR",
     },
 }
 
 export default function RootLayout({
-                                       children,
-                                   }: Readonly<{
+    children,
+}: Readonly<{
     children: React.ReactNode
 }>) {
     return (
         <html lang="es" className="dark">
-        <body className={`font-sans antialiased w-full`}>
-        <Navbar/>
-        {children}
-        {/*<Analytics />*/}
-        </body>
+            <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased w-full`}>
+                <Navbar />
+                {children}
+            </body>
         </html>
     )
 }

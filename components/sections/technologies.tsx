@@ -1,21 +1,7 @@
 "use client"
 
-import {useLanguageStore} from "@/context/language-context"
-
-const technologiesData = {
-    es: {
-        frontend: ["React.js", "Next.js", "Angular", "TypeScript", "Tailwind CSS", "Cypress"],
-        backend: ["Java", "Spring Boot", "C#", ".NET", "Node.js", "Express",],
-        databases: ["PostgreSQL", "MySQL", "SQL Server",  "Firebase", "Hibernate", "Entity Framework", "Prisma"],
-        tools: ["Git", "GitHub", "Gitlab", "Figma", "Vercel"],
-    },
-    en: {
-        frontend: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Angular", "Cypress"],
-        backend: ["Java", "Spring Boot", "C#", ".NET", "Node.js", "Express",],
-        databases: ["PostgreSQL", "MySQL", "SQL Server",  "Firebase", "Hibernate", "Entity Framework", "Prisma"],
-        tools: ["Git", "GitHub", "Gitlab", "Figma", "Vercel"],
-    },
-}
+import { useLanguageStore } from "@/context/language-context"
+import { technologiesData, type TechnologiesByCategory } from "@/data/technologies"
 
 const translations = {
     es: {
@@ -34,6 +20,13 @@ const translations = {
     },
 }
 
+const categories: (keyof TechnologiesByCategory)[] = [
+    "frontend",
+    "backend",
+    "databases",
+    "tools",
+]
+
 export function Technologies() {
     const { language } = useLanguageStore()
     const t = translations[language]
@@ -44,66 +37,24 @@ export function Technologies() {
             <div className="max-w-6xl mx-auto">
                 <h2 className="text-3xl md:text-4xl font-bold mb-12 text-foreground">{t.title}</h2>
 
-                <div className="grid md:grid-cols-4 gap-12">
-                    {/* Frontend */}
-                    <div>
-                        <h3 className="text-xl font-semibold text-foreground mb-6">{t.frontend}</h3>
-                        <div className="space-y-2">
-                            {data.frontend.map((tech) => (
-                                <div
-                                    key={tech}
-                                    className="p-3 bg-primary/20 border border-primary/20 rounded-lg text-foreground font-medium text-sm hover:bg-primary/50 transition"
-                                >
-                                    {tech}
-                                </div>
-                            ))}
+                <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+                    {categories.map((category) => (
+                        <div key={category}>
+                            <h3 className="text-xl font-semibold text-foreground mb-6">
+                                {t[category]}
+                            </h3>
+                            <div className="space-y-2">
+                                {data[category].map((tech) => (
+                                    <div
+                                        key={tech}
+                                        className="p-3 bg-primary/15 border border-primary/25 rounded-lg text-foreground font-medium text-sm hover:bg-primary/35 transition"
+                                    >
+                                        {tech}
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                    </div>
-
-                    {/* Backend */}
-                    <div>
-                        <h3 className="text-xl font-semibold text-foreground mb-6">{t.backend}</h3>
-                        <div className="space-y-2">
-                            {data.backend.map((tech) => (
-                                <div
-                                    key={tech}
-                                    className="p-3 bg-primary/20 border border-accent/20 rounded-lg text-foreground font-medium text-sm hover:bg-primary/50 transition"
-                                >
-                                    {tech}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Databases */}
-                    <div>
-                        <h3 className="text-xl font-semibold text-foreground mb-6">{t.databases}</h3>
-                        <div className="space-y-2">
-                            {data.databases.map((tech) => (
-                                <div
-                                    key={tech}
-                                    className="p-3 bg-primary/20 border border-primary/20 rounded-lg text-foreground font-medium text-sm hover:bg-primary/50 transition"
-                                >
-                                    {tech}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Tools */}
-                    <div>
-                        <h3 className="text-xl font-semibold text-foreground mb-6">{t.tools}</h3>
-                        <div className="space-y-2">
-                            {data.tools.map((tech) => (
-                                <div
-                                    key={tech}
-                                    className="p-3 bg-primary/20 border border-primary/20 rounded-lg text-foreground font-medium text-sm hover:bg-primary/50 transition"
-                                >
-                                    {tech}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+                    ))}
                 </div>
             </div>
         </section>

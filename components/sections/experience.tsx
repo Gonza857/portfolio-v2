@@ -1,72 +1,15 @@
 "use client"
 
-import {useLanguageStore} from "@/context/language-context"
-import {Card} from "@/components/ui/card"
-import {Building2} from "lucide-react";
-
-const experienceData = {
-    es: [
-        {
-            id: 1,
-            company: "Netone",
-            position: "Desarrollador Junior Fullstack",
-            period: "Ago 2025 - Oct 2025",
-            responsibilities: [
-                "Responsable del desarrollo evolutivo y mantenimiento de módulos críticos en la plataforma de gestión de activos (Wise Capital).",
-                "Desarrollé e implementé nuevas funcionalidades backend" +
-                ", opmizando procesos de negocio clave y asegurando la performance del sistema.",
-                "Automaticé pruebas funcionales E2E (End-to-End) con Cypress para las aplicaciones web (Angular) y mobile (Ionic), mejorando la cobertura de testing y agilizando la detección de regresiones.",
-            ],
-            technologies: ["Java", "Spring Boot", "jQuery", "Angular", "Ionic", "Cypress", "MySQL"],
-            logo: "/experience/netone.png",
-            icon: "Building2",
-        },
-        {
-            id: 2,
-            company: "Garret Games",
-            position: "Emprendimiento",
-            period: "2021 - Actualidad",
-            responsibilities: [
-                "Emprendimiento propio dedicado a la venta de juegos digitales, gestión integral y autónoma del inventario y atención al cliente",
-            ],
-            technologies: [],
-            logo: null,
-            icon: "Building2",
-        },
-    ],
-    en: [
-        {
-            id: 1,
-            company: "Netone",
-            position: "Junior Full Stack Developer",
-            period: "Aug 2025 - Oct 2025",
-            responsibilities: [
-                "Responsible for feature enhancements and maintenance of critical modules for the asset management platform (Wise Capital).",
-                "Developed and implemented new backend functionalities, optimizing key business processes and ensuring system performance.",
-                "Automated E2E functional tests using Cypress for web (Angular) and mobile (Ionic) applications, improving test coverage and accelerating regression detection.",
-            ],
-            technologies: ["Java", "Spring Boot", "jQuery", "Angular", "Ionic", "Cypress", "MySQL"],
-            logo: "/experience/netone.png",
-            icon: "Building2",
-        },
-        {
-            id: 2,
-            company: "Garret Games",
-            position: "Founder / Entrepreneur",
-            period: "2021 - Present",
-            responsibilities: [
-                "Personal venture dedicated to digital game sales, independently managing the entire inventory and providing customer support.",
-            ],
-            technologies: [],
-            logo: null,
-            icon: "Building2",
-        },
-    ],
-}
+import Image from "next/image"
+import { useLanguageStore } from "@/context/language-context"
+import { Card } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { experienceData } from "@/data/experience"
+import { Briefcase } from "lucide-react"
 
 const translations = {
-    es: {title: "Experiencia Laboral"},
-    en: {title: "Work Experience"},
+    es: { title: "Experiencia Profesional" },
+    en: { title: "Professional Experience" },
 }
 
 export function Experience() {
@@ -81,56 +24,108 @@ export function Experience() {
 
                 <div className="space-y-6">
                     {data.map((exp) => (
-                        <Card key={exp.id} className="p-6 hover:shadow-md transition gap-2 md:gap-6">
-
-                            <div className="flex gap-4">
-                                <div className="flex-shrink-0">
+                        <Card key={exp.id} className="p-6 hover:shadow-md transition gap-5">
+                            <div className="flex gap-4 items-center">
+                                <div className="shrink-0">
                                     {exp.logo ? (
-                                        <img
-                                            src={exp.logo || "/placeholder.svg"}
+                                        <Image
+                                            src={exp.logo}
                                             alt={exp.company}
+                                            width={64}
+                                            height={64}
                                             className="w-16 h-16 object-contain rounded"
                                         />
-                                    ) : exp.icon ? (
-                                        <div
-                                            className="w-16 h-16 bg-primary/10 rounded flex items-center justify-center">
-                                            <Building2 size={32} className="text-primary"/>
-                                        </div>
                                     ) : (
-                                        <div
-                                            className="w-16 h-16 bg-primary/10 rounded flex items-center justify-center">
-                                            <Building2 size={32} className="text-primary"/>
+                                        <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center border border-primary/20">
+                                            <Briefcase size={28} className="text-primary" />
                                         </div>
                                     )}
                                 </div>
 
                                 <div className="flex-1">
-                                    <div className="flex flex-col md:flex-row justify-between items-start mb-3">
+                                    <div className="flex flex-col md:flex-row justify-between md:items-center gap-1">
                                         <div>
-                                            <h3 className="text-xl font-semibold text-foreground">{exp.position}</h3>
+                                            <h3 className="text-xl font-semibold text-foreground">
+                                                {exp.position}
+                                            </h3>
                                             <p className="text-primary font-medium">{exp.company}</p>
                                         </div>
-                                        <span className="text-sm text-neutral-500">{exp.period}</span>
+                                        <span className="text-sm text-neutral-400 font-medium">
+                                            {exp.period}
+                                        </span>
                                     </div>
                                 </div>
                             </div>
 
-                            {exp.responsibilities && (
-                                <ul className="list-disc list-inside mb-4 text-neutral-300 space-y-1">
-                                    {exp.responsibilities.map((responsibility) => (
-                                        <li key={responsibility}>{responsibility}</li>
+                            {exp.projects && exp.projects.length > 0 && (
+                                <div className="space-y-6">
+                                    {exp.projects.map((project) => (
+                                        <div
+                                            key={project.name}
+                                            className="border-l-2 border-primary/40 pl-4 space-y-3"
+                                        >
+                                            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+                                                <h4 className="text-base font-semibold text-foreground">
+                                                    {project.name}
+                                                </h4>
+                                                <div className="flex flex-wrap gap-1.5">
+                                                    {project.technologies.map((tech) => (
+                                                        <Badge
+                                                            key={tech}
+                                                            variant="secondary"
+                                                            className="bg-primary/15 text-primary border-primary/20 px-2.5 py-0.5 text-xs"
+                                                        >
+                                                            {tech}
+                                                        </Badge>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <ul className="list-disc list-outside ml-5 text-neutral-300 text-sm space-y-1.5 leading-relaxed">
+                                                {project.highlights.map((item) => (
+                                                    <li key={item.label ?? item.text}>
+                                                        {item.label && (
+                                                            <span className="font-semibold text-foreground">
+                                                                {item.label}:{" "}
+                                                            </span>
+                                                        )}
+                                                        {item.text}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {exp.highlights && exp.highlights.length > 0 && (
+                                <ul className="list-disc list-outside ml-5 text-neutral-300 text-sm space-y-2 leading-relaxed">
+                                    {exp.highlights.map((item) => (
+                                        <li key={item.label ?? item.text}>
+                                            {item.label && (
+                                                <span className="font-semibold text-foreground">
+                                                    {item.label}:{" "}
+                                                </span>
+                                            )}
+                                            {item.text}
+                                        </li>
                                     ))}
                                 </ul>
                             )}
 
-                            <div className="flex flex-wrap gap-2">
-                                {exp.technologies.map((tech) => (
-                                    <span key={tech}
-                                          className="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full">
-                                        {tech}
-                                    </span>
-                                ))}
-                            </div>
+                            {exp.technologies && exp.technologies.length > 0 && (
+                                <div className="flex flex-wrap gap-2">
+                                    {exp.technologies.map((tech) => (
+                                        <Badge
+                                            key={tech}
+                                            variant="secondary"
+                                            className="bg-primary/15 text-primary border-primary/20 px-3 py-1"
+                                        >
+                                            {tech}
+                                        </Badge>
+                                    ))}
+                                </div>
+                            )}
                         </Card>
                     ))}
                 </div>
