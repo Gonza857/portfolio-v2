@@ -37,17 +37,17 @@ export function Technologies() {
             <div className="max-w-6xl mx-auto">
                 <h2 className="text-3xl md:text-4xl font-bold mb-12 text-foreground">{t.title}</h2>
 
-                <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 lg:gap-12">
                     {categories.map((category) => (
                         <div key={category}>
-                            <h3 className="text-xl font-semibold text-foreground mb-6">
+                            <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-4 sm:mb-6">
                                 {t[category]}
                             </h3>
                             <div className="space-y-2">
                                 {data[category].map((tech) => (
                                     <div
                                         key={tech}
-                                        className="p-3 bg-primary/15 border border-primary/25 rounded-lg text-foreground font-medium text-sm hover:bg-primary/35 transition"
+                                        className="p-2.5 sm:p-3 bg-primary/15 border border-primary/25 rounded-lg text-foreground font-medium text-xs sm:text-sm hover:bg-primary/35 transition"
                                     >
                                         {tech}
                                     </div>
