@@ -1,25 +1,16 @@
 import type { Language } from "@/context/language-context"
 
-export interface ExperienceHighlight {
-    label?: string
-    text: string
-}
-
-export interface ExperienceSubProject {
-    name: string
-    technologies: string[]
-    highlights: ExperienceHighlight[]
-}
-
 export interface ExperienceItem {
     id: number
     company: string
     position: string
     period: string
     logo: string | null
-    projects?: ExperienceSubProject[]
-    highlights?: ExperienceHighlight[]
-    technologies?: string[]
+    context: string
+    responsibilitiesSummary: string
+    responsibilities: string[]
+    impact: string
+    technologies: string[]
 }
 
 export const experienceData: Record<Language, ExperienceItem[]> = {
@@ -30,63 +21,30 @@ export const experienceData: Record<Language, ExperienceItem[]> = {
             position: "Desarrollador Full Stack",
             period: "Ago 2025 - Nov 2026",
             logo: "/experience/netone.png",
-            projects: [
-                {
-                    name: "Plataforma E-commerce Multitenant (TornadoStore)",
-                    technologies: ["PHP", "MySQL", "JavaScript", "TypeScript", "React", "AI-Driven"],
-                    highlights: [
-                        {
-                            label: "Integraciones",
-                            text: "Sincronización masiva de productos para dropshipping e integraciones con medios logísticos vía API REST y XML.",
-                        },
-                        {
-                            label: "Modernización",
-                            text: "Desarrollé desde cero un nuevo módulo de carrito de compras en React integrado sobre la plataforma existente.",
-                        },
-                        {
-                            label: "Seguridad y Performance",
-                            text: "Mitigación de vulnerabilidades (sanitización de inputs, control de sesiones), optimización de consultas SQL críticas y refactorización de código legacy asistida por agentes de IA (Codex), acelerando los tiempos de entrega y mantenimiento.",
-                        },
-                        {
-                            label: "Soporte Productivo",
-                            text: "Resolución autónoma de incidencias críticas en producción, soporte técnico y gestión de despliegues.",
-                        },
-                    ],
-                },
-                {
-                    name: "Plataforma Fintech (Wise Capital)",
-                    technologies: [
-                        "Java",
-                        "Spring Boot",
-                        "Hibernate",
-                        "Angular",
-                        "TypeScript",
-                        "Ionic",
-                        "Cypress",
-                        "jQuery",
-                        "AI-Driven",
-                    ],
-                    highlights: [
-                        {
-                            label: "Lógica Transaccional",
-                            text: "Desarrollo de servicios REST y reglas de negocio para operaciones financieras. Integración continua entre servicios de backend y clientes web/móviles desarrollados en Angular, TypeScript e Ionic.",
-                        },
-                        {
-                            label: "Testing y Calidad",
-                            text: "Implementación de arquitectura de pruebas E2E con Cypress, previniendo regresiones previo a pases a producción.",
-                        },
-                        {
-                            label: "Refactorización",
-                            text: "Mantenimiento evolutivo y modernización de módulos de backoffice en Java y jQuery.",
-                        },
-                    ],
-                },
+            context:
+                "Formé parte del equipo de desarrollo trabajando en simultáneo sobre dos sistemas en producción: TornadoStore (plataforma e-commerce multitenant) y Wise Capital (plataforma fintech).",
+            responsibilitiesSummary:
+                "Desarrollo Full Stack de punta a punta, integraciones con APIs, testing E2E con Cypress y soporte productivo en vivo.",
+            responsibilities: [
+                "Desarrollé y mantuve funcionalidades Full Stack de punta a punta, desde APIs REST y optimización de consultas SQL hasta interfaces en React, Angular e Ionic.",
+                "Construí desde cero el nuevo módulo de carrito de compras en React e integraciones con APIs de logística y dropshipping en TornadoStore.",
+                "Implementé pruebas automatizadas E2E con Cypress para flujos web y mobile en Wise Capital, además de modernizar módulos legacy de backoffice.",
+                "Resolví de forma autónoma incidencias críticas en producción, mitigando vulnerabilidades y acompañando los despliegues.",
             ],
-            highlights: [
-                {
-                    label: "Desarrollo AI-Driven",
-                    text: "Adopción diaria de agentes de IA, prompt engineering y asistentes de código en el flujo de trabajo para análisis de código complejo, debugging, refactorización y testing, acelerando entregas y elevando la calidad técnica.",
-                },
+            impact:
+                "Aporté autonomía para resolver problemas y modernizar módulos clave sobre sistemas en vivo sin frenar la operación comercial, reduje regresiones antes de salir a producción con testing E2E y aceleré los tiempos de entrega integrando flujos AI-Driven en el día a día.",
+            technologies: [
+                "Java",
+                "Spring Boot",
+                "PHP",
+                "React",
+                "Angular",
+                "TypeScript",
+                "Ionic",
+                "MySQL",
+                "Hibernate",
+                "Cypress",
+                "AI-Driven",
             ],
         },
         {
@@ -95,23 +53,25 @@ export const experienceData: Record<Language, ExperienceItem[]> = {
             position: "Desarrollador Full Stack",
             period: "2022 - Actualidad",
             logo: null,
-            highlights: [
-                {
-                    label: "Vitrino App – Catálogo online",
-                    text: "Catálogo web interactivo (Next.js, TypeScript, Supabase) con arquitectura modular orientado a productos digitales, complementado con un panel administrativo para gestión centralizada de inventario, categorización y control de stock.",
-                },
-                {
-                    label: "Las Breñas – E-Commerce",
-                    text: "Diseño y desarrollo integral de plataforma e-commerce (Next.js, Tailwind CSS, Supabase), implementando autenticación, catálogo y panel administrativo para gestión de stock y pedidos.",
-                },
-                {
-                    label: "GBM - Ingeniería y Ambiente – Landing Page",
-                    text: "Maquetación y desarrollo de la interfaz de usuario a partir de prototipos UI/UX, construyendo componentes modulares, reutilizables y responsivos en React.",
-                },
-                {
-                    label: "Red Solana – Gestión de cajeros y sorteos",
-                    text: "Desarrollo de plataforma web de gestión operativa para casinos (Next.js, Firebase), implementando módulos ABM, autenticación y reglas de negocio para sorteos y control de premios.",
-                },
+            context:
+                "Desarrollo independiente de plataformas web comerciales, e-commerce y sistemas de gestión a medida para clientes reales y proyectos propios.",
+            responsibilitiesSummary:
+                "Relevamiento directo con clientes, desarrollo Full Stack End-to-End con paneles autoadministrables y despliegue en la nube.",
+            responsibilities: [
+                "Relevamiento directo con cada cliente para traducir necesidades operativas (ventas, inventario, sorteos, presencia institucional) en soluciones web simples.",
+                "Diseño y desarrollo Full Stack de punta a punta: modelado de base de datos, autenticación, catálogos públicos y paneles administrativos (ABM).",
+                "Despliegue en la nube, configuración de dominios y mantenimiento evolutivo post-lanzamiento.",
+            ],
+            impact:
+                "Ayudé a comercios y emprendimientos reales a digitalizar procesos manuales mediante aplicaciones rápidas, autoadministrables por sus propios dueños y listas para escalar.",
+            technologies: [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Tailwind CSS",
+                "Supabase",
+                "Firebase",
+                "Vercel",
             ],
         },
     ],
@@ -122,63 +82,30 @@ export const experienceData: Record<Language, ExperienceItem[]> = {
             position: "Full Stack Developer",
             period: "Aug 2025 - Nov 2026",
             logo: "/experience/netone.png",
-            projects: [
-                {
-                    name: "Multitenant E-commerce Platform (TornadoStore)",
-                    technologies: ["PHP", "MySQL", "JavaScript", "TypeScript", "React", "AI-Driven"],
-                    highlights: [
-                        {
-                            label: "Integrations",
-                            text: "Bulk product synchronization for dropshipping and integrations with logistics providers via REST APIs and XML.",
-                        },
-                        {
-                            label: "Modernization",
-                            text: "Built a new React shopping cart module from scratch, seamlessly integrated into the existing platform.",
-                        },
-                        {
-                            label: "Security & Performance",
-                            text: "Vulnerability mitigation (input sanitization, session management), optimization of critical SQL queries, and AI-assisted legacy code refactoring (Codex), accelerating delivery and maintenance cycles.",
-                        },
-                        {
-                            label: "Production Support",
-                            text: "Autonomous resolution of critical production incidents, technical support, and deployment management.",
-                        },
-                    ],
-                },
-                {
-                    name: "Fintech Platform (Wise Capital)",
-                    technologies: [
-                        "Java",
-                        "Spring Boot",
-                        "Hibernate",
-                        "Angular",
-                        "TypeScript",
-                        "Ionic",
-                        "Cypress",
-                        "jQuery",
-                        "AI-Driven",
-                    ],
-                    highlights: [
-                        {
-                            label: "Transactional Logic",
-                            text: "Development of REST services and business rules for financial operations. Continuous integration between backend services and Angular, TypeScript, and Ionic web/mobile clients.",
-                        },
-                        {
-                            label: "Testing & Quality",
-                            text: "Implementation of E2E testing architecture with Cypress, preventing regressions prior to production releases.",
-                        },
-                        {
-                            label: "Refactoring",
-                            text: "Feature enhancements and modernization of Java and jQuery backoffice modules.",
-                        },
-                    ],
-                },
+            context:
+                "Worked as part of the engineering team simultaneously across two live production systems: TornadoStore (multitenant e-commerce platform) and Wise Capital (fintech platform).",
+            responsibilitiesSummary:
+                "End-to-end Full Stack development, API integrations, Cypress E2E automation, and live production support.",
+            responsibilities: [
+                "Built and maintained end-to-end Full Stack features, spanning REST APIs and SQL query optimization to React, Angular, and Ionic user interfaces.",
+                "Developed a brand-new React shopping cart module from scratch along with logistics and dropshipping API integrations for TornadoStore.",
+                "Implemented automated Cypress E2E test suites for web and mobile flows in Wise Capital, while modernizing legacy backoffice modules.",
+                "Autonomously resolved critical production incidents, mitigated security vulnerabilities, and managed deployments.",
             ],
-            highlights: [
-                {
-                    label: "AI-Driven Development",
-                    text: "Daily adoption of AI agents, prompt engineering, and coding assistants across the development lifecycle for complex codebase analysis, debugging, refactoring, and testing, accelerating delivery and code quality.",
-                },
+            impact:
+                "Delivered end-to-end ownership to modernize core modules on live revenue-generating systems without disrupting operations, prevented release regressions through E2E automation, and accelerated delivery cycles using daily AI-Driven workflows.",
+            technologies: [
+                "Java",
+                "Spring Boot",
+                "PHP",
+                "React",
+                "Angular",
+                "TypeScript",
+                "Ionic",
+                "MySQL",
+                "Hibernate",
+                "Cypress",
+                "AI-Driven",
             ],
         },
         {
@@ -187,23 +114,25 @@ export const experienceData: Record<Language, ExperienceItem[]> = {
             position: "Full Stack Developer",
             period: "2022 - Present",
             logo: null,
-            highlights: [
-                {
-                    label: "Vitrino App – Online Catalog",
-                    text: "Interactive web catalog (Next.js, TypeScript, Supabase) with a modular architecture focused on digital products, paired with an admin dashboard for centralized inventory, categorization, and stock control.",
-                },
-                {
-                    label: "Las Breñas – E-Commerce",
-                    text: "End-to-end design and development of an e-commerce platform (Next.js, Tailwind CSS, Supabase), implementing authentication, product catalog, and an admin panel for stock and order management.",
-                },
-                {
-                    label: "GBM - Ingeniería y Ambiente – Landing Page",
-                    text: "UI layout and frontend development from UI/UX prototypes, building modular, reusable, and responsive components in React.",
-                },
-                {
-                    label: "Red Solana – Cashier & Raffle Management",
-                    text: "Development of an operational web management platform for casinos (Next.js, Firebase), implementing CRUD modules, authentication, and business rules for raffles and prize tracking.",
-                },
+            context:
+                "Independent development of custom commercial web platforms, e-commerce stores, and management systems for real-world clients and own ventures.",
+            responsibilitiesSummary:
+                "Direct client discovery, end-to-end Full Stack development with self-service admin panels, and cloud deployment.",
+            responsibilities: [
+                "Direct discovery with clients to translate operational needs (sales, inventory, raffles, corporate presence) into intuitive web applications.",
+                "End-to-end Full Stack architecture and development: database modeling, authentication, public catalogs, and CRUD admin dashboards.",
+                "Cloud deployment, custom domain setup, and ongoing post-launch enhancements.",
+            ],
+            impact:
+                "Helped local businesses and ventures replace manual workflows with fast, self-service digital platforms that owners can manage autonomously and scale over time.",
+            technologies: [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Tailwind CSS",
+                "Supabase",
+                "Firebase",
+                "Vercel",
             ],
         },
     ],

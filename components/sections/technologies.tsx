@@ -2,6 +2,7 @@
 
 import { useLanguageStore } from "@/context/language-context"
 import { technologiesData, type TechnologiesByCategory } from "@/data/technologies"
+import { TechIcon } from "@/components/tech-icon"
 
 const translations = {
     es: {
@@ -33,7 +34,7 @@ export function Technologies() {
     const data = technologiesData[language]
 
     return (
-        <section id="technologies" className="py-20 px-4">
+        <section id="technologies" className="py-20 px-4 bg-[#131822] border-y border-border/70">
             <div className="max-w-6xl mx-auto">
                 <h2 className="text-3xl md:text-4xl font-bold mb-12 text-foreground">{t.title}</h2>
 
@@ -47,9 +48,13 @@ export function Technologies() {
                                 {data[category].map((tech) => (
                                     <div
                                         key={tech}
-                                        className="p-2.5 sm:p-3 bg-primary/15 border border-primary/25 rounded-lg text-foreground font-medium text-xs sm:text-sm hover:bg-primary/35 transition"
+                                        className="group p-2.5 sm:p-3 bg-primary/15 border border-primary/25 rounded-lg text-foreground font-medium text-xs sm:text-sm hover:bg-primary/35 transition flex items-center gap-2.5"
                                     >
-                                        {tech}
+                                        <TechIcon
+                                            name={tech}
+                                            className="w-4 h-4 text-primary group-hover:text-foreground transition-colors shrink-0"
+                                        />
+                                        <span className="truncate">{tech}</span>
                                     </div>
                                 ))}
                             </div>

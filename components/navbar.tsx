@@ -10,10 +10,9 @@ const translations = {
     es: {
         experience: "Experiencia",
         projects: "Proyectos",
-        education: "Educación",
-        demos: "Demos",
-        certifications: "Certificaciones",
         tech: "Tecnologías",
+        education: "Educación",
+        certifications: "Certificaciones",
         cv: "Descargar CV",
         openMenu: "Abrir menú",
         closeMenu: "Cerrar menú",
@@ -21,10 +20,9 @@ const translations = {
     en: {
         experience: "Experience",
         projects: "Projects",
-        education: "Education",
-        demos: "Demos",
-        certifications: "Certifications",
         tech: "Technologies",
+        education: "Education",
+        certifications: "Certifications",
         cv: "Download CV",
         openMenu: "Open menu",
         closeMenu: "Close menu",
@@ -43,10 +41,9 @@ export function Navbar() {
     const navItems = [
         { id: "experience", label: t.experience },
         { id: "projects", label: t.projects },
-        { id: "education", label: t.education },
-        { id: "demos", label: t.demos },
-        { id: "certifications", label: t.certifications },
         { id: "technologies", label: t.tech },
+        { id: "education", label: t.education },
+        { id: "certifications", label: t.certifications },
     ]
 
     const scrollToSection = (id: string) => {

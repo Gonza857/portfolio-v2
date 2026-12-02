@@ -45,7 +45,7 @@ export function Projects() {
                     {data.map((project) => (
                         <Card
                             key={project.id}
-                            className="overflow-hidden hover:shadow-lg transition bg-slate-900 py-0 gap-0 flex flex-col h-full"
+                            className="overflow-hidden hover:border-primary/40 hover:shadow-lg transition bg-card py-0 gap-0 flex flex-col h-full"
                         >
                             <div className="relative h-52 overflow-hidden bg-neutral-950/60 border-b border-border/60">
                                 <Image
@@ -57,6 +57,12 @@ export function Projects() {
                                 />
                             </div>
                             <div className="p-6 flex flex-col flex-1">
+                                <Badge
+                                    variant="outline"
+                                    className="mb-2.5 border-primary/30 text-primary bg-primary/5 text-[11px]"
+                                >
+                                    {project.category}
+                                </Badge>
                                 <h3 className="text-xl font-semibold text-foreground mb-2">
                                     {project.title}
                                 </h3>

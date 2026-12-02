@@ -33,7 +33,7 @@ export function Demos() {
                     {data.map((demo) => (
                         <Card
                             key={demo.id}
-                            className="p-6 bg-slate-900 hover:shadow-md transition flex flex-col h-full gap-2"
+                            className="p-6 bg-card hover:border-primary/40 hover:shadow-md transition flex flex-col h-full gap-2"
                         >
                             <h3 className="text-lg font-semibold text-foreground mb-1">
                                 {demo.title}
@@ -55,7 +55,7 @@ export function Demos() {
                             </div>
 
                             {(demo.github || demo.link) && (
-                                <div className="flex items-center justify-between pt-4 border-t border-neutral-800">
+                                <div className="flex items-center justify-between pt-4 border-t border-border/70">
                                     {demo.github && (
                                         <a
                                             href={demo.github}

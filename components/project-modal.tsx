@@ -5,7 +5,7 @@ import Image from "next/image"
 import { useLanguageStore } from "@/context/language-context"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { ExternalLink, Github, X } from "lucide-react"
+import { CheckCircle2, ExternalLink, Github, Sparkles, X } from "lucide-react"
 import type { Project } from "@/data/projects"
 
 const translations = {
@@ -13,12 +13,18 @@ const translations = {
         close: "Cerrar",
         visitProject: "Visitar proyecto",
         viewRepo: "Ver repositorio",
+        contextTitle: "Contexto",
+        responsibilitiesTitle: "De qué me encargué",
+        impactTitle: "Valor aportado",
         technologies: "Tecnologías",
     },
     en: {
         close: "Close",
         visitProject: "Visit project",
         viewRepo: "View repository",
+        contextTitle: "Context",
+        responsibilitiesTitle: "What I handled",
+        impactTitle: "Value delivered",
         technologies: "Technologies",
     },
 }
@@ -51,7 +57,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[60] flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs z-[60] flex items-center justify-center p-4"
             onClick={onClose}
         >
             <div
@@ -67,7 +73,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         <X className="w-5 h-5" />
                     </button>
 
-                    <div className="relative h-64 sm:h-80 overflow-hidden rounded-t-xl bg-neutral-950">
+                    <div className="relative h-56 sm:h-72 overflow-hidden rounded-t-xl bg-neutral-950 border-b border-border/60">
                         <Image
                             src={project.image || "/placeholder.svg"}
                             alt={project.title}
@@ -77,16 +83,68 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         />
                     </div>
 
-                    <div className="p-6 sm:p-8">
-                        <h2 id="project-modal-title" className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
-                            {project.title}
-                        </h2>
-                        <p className="text-neutral-300 text-base sm:text-lg leading-relaxed whitespace-pre-line mb-6">
-                            {project.details}
-                        </p>
+                    <div className="p-6 sm:p-8 space-y-6">
+                        {/* Encabezado */}
+                        <div>
+                            <Badge
+                                variant="outline"
+                                className="mb-2 border-primary/30 text-primary bg-primary/5 text-xs"
+                            >
+                                {project.category}
+                            </Badge>
+                            <h2
+                                id="project-modal-title"
+                                className="text-2xl sm:text-3xl font-bold text-foreground"
+                            >
+                                {project.title}
+                            </h2>
+                        </div>
 
-                        <div className="mb-6">
-                            <h3 className="font-semibold text-foreground mb-3">{t.technologies}:</h3>
+                        {/* 1. Contexto */}
+                        <div>
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">
+                                {t.contextTitle}
+                            </h3>
+                            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed">
+                                {project.context}
+                            </p>
+                        </div>
+
+                        {/* 2. De qué me encargué */}
+                        <div>
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">
+                                {t.responsibilitiesTitle}
+                            </h3>
+                            <ul className="space-y-2.5">
+                                {project.responsibilities.map((item) => (
+                                    <li key={item} className="flex items-start gap-2.5">
+                                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-1" />
+                                        <span className="text-neutral-200 text-sm leading-relaxed">
+                                            {item}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        {/* 3. Valor aportado */}
+                        <div className="bg-primary/10 border-l-2 border-primary rounded-r-lg p-4">
+                            <div className="flex items-center gap-2 mb-1.5">
+                                <Sparkles className="w-4 h-4 text-primary shrink-0" />
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">
+                                    {t.impactTitle}
+                                </h3>
+                            </div>
+                            <p className="text-neutral-200 text-sm leading-relaxed">
+                                {project.impact}
+                            </p>
+                        </div>
+
+                        {/* 4. Tecnologías */}
+                        <div>
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">
+                                {t.technologies}
+                            </h3>
                             <div className="flex flex-wrap gap-2">
                                 {project.technologies.map((tech) => (
                                     <Badge
@@ -100,7 +158,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                             </div>
                         </div>
 
-                        <div className="flex flex-wrap gap-3">
+                        {/* Acciones */}
+                        <div className="flex flex-wrap gap-3 pt-2 border-t border-border/60">
                             <Button onClick={onClose} variant="secondary" className="cursor-pointer">
                                 {t.close}
                             </Button>

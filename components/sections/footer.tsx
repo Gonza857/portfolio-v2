@@ -25,18 +25,18 @@ const navigationOptions = {
     es: [
         { href: "#experience", name: "Experiencia" },
         { href: "#projects", name: "Proyectos" },
-        { href: "#education", name: "Educación" },
-        { href: "#demos", name: "Demos" },
-        { href: "#certifications", name: "Certificaciones" },
         { href: "#technologies", name: "Tecnologías" },
+        { href: "#education", name: "Educación" },
+        { href: "#certifications", name: "Certificaciones" },
+        { href: "#demos", name: "Práctica" },
     ],
     en: [
         { href: "#experience", name: "Experience" },
         { href: "#projects", name: "Projects" },
-        { href: "#education", name: "Education" },
-        { href: "#demos", name: "Demos" },
-        { href: "#certifications", name: "Certifications" },
         { href: "#technologies", name: "Technologies" },
+        { href: "#education", name: "Education" },
+        { href: "#certifications", name: "Certifications" },
+        { href: "#demos", name: "Practice" },
     ],
 }
 
@@ -47,7 +47,7 @@ export function Footer() {
     const currentYear = new Date().getFullYear()
 
     return (
-        <footer className="border-t border-neutral-800 bg-neutral-950 py-12">
+        <footer className="border-t border-border bg-neutral-950 py-12">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
                     {/* Sección de redes sociales */}
@@ -132,7 +132,7 @@ export function Footer() {
                 </div>
 
                 {/* Barra inferior de copyright */}
-                <div className="mt-10 pt-6 border-t border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+                <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
                     <p className="text-xs text-neutral-500">
                         © {currentYear} {profileData.name}. {t.rights}.
                     </p>

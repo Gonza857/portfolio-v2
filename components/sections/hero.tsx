@@ -1,17 +1,29 @@
 "use client"
 
+import { useState } from "react"
 import Image from "next/image"
 import { useLanguageStore } from "@/context/language-context"
 import { Button } from "@/components/ui/button"
-import { Github, Linkedin, Mail } from "lucide-react"
+import { Check, Github, Linkedin, Mail, MapPin } from "lucide-react"
 import { profileData } from "@/data/profile"
 
 export function Hero() {
     const { language } = useLanguageStore()
+    const [copied, setCopied] = useState(false)
     const t = profileData.hero[language]
 
     const scrollToProjects = () => {
         document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })
+    }
+
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(profileData.social.email)
+            setCopied(true)
+            setTimeout(() => setCopied(false), 2500)
+        } catch {
+            window.location.href = `mailto:${profileData.social.email}`
+        }
     }
 
     return (
@@ -36,18 +48,21 @@ export function Hero() {
                     {/* Content */}
                     <div className="space-y-6 w-full m-0">
                         <div>
-                            <p className="text-primary font-semibold text-sm mb-2">
-                                {t.salute.toUpperCase()}
-                            </p>
+                            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-medium mb-3">
+                                <MapPin className="w-3.5 h-3.5" />
+                                <span>{profileData.location[language]}</span>
+                            </div>
                             <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
                                 {t.title}
                             </h1>
                             <p className="text-2xl text-accent font-semibold mt-2">{t.subtitle}</p>
                         </div>
 
-                        <p className="text-neutral-400 text-lg leading-relaxed">{t.description}</p>
+                        <p className="text-neutral-300 text-base sm:text-lg leading-relaxed">
+                            {t.description}
+                        </p>
 
-                        <div className="flex flex-wrap gap-3 pt-4">
+                        <div className="flex flex-wrap gap-3 pt-2">
                             <Button
                                 size="lg"
                                 onClick={scrollToProjects}
@@ -80,14 +95,24 @@ export function Hero() {
                                 </a>
                             </Button>
 
-                            <Button size="lg" variant="outline" asChild>
-                                <a
-                                    href={`mailto:${profileData.social.email}`}
-                                    className="flex gap-2 text-foreground hover:text-primary"
-                                >
+                            <Button
+                                size="lg"
+                                variant="outline"
+                                type="button"
+                                onClick={handleCopyEmail}
+                                title={profileData.social.email}
+                                className={`flex gap-2 cursor-pointer transition-colors ${
+                                    copied
+                                        ? "border-primary dark:border-primary text-primary hover:text-primary dark:hover:text-primary bg-primary/10 dark:bg-primary/10"
+                                        : "text-foreground hover:text-primary dark:hover:text-primary"
+                                }`}
+                            >
+                                {copied ? (
+                                    <Check className="w-5 h-5 text-primary" />
+                                ) : (
                                     <Mail className="w-5 h-5" />
-                                    Email
-                                </a>
+                                )}
+                                {copied ? t.emailCopied : t.copyEmail}
                             </Button>
                         </div>
                     </div>

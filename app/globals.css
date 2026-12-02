@@ -41,33 +41,32 @@
 }
 
 .dark {
-  /* Tema oscuro con Mercedes F1 celestito y grises modernos elegantes */
-  /* Fondo casi negro con gris oscuro profesional */
-  --background: oklch(0.08 0 0);
-  --foreground: oklch(0.92 0 0);
-  /* Tarjetas con gris muy oscuro (casi negro) con borde sutil */
-  --card: oklch(0.11 0 0);
-  --card-foreground: oklch(0.92 0 0);
-  --popover: oklch(0.11 0 0);
-  --popover-foreground: oklch(0.92 0 0);
-  /* Celeste Mercedes F1 como color primario - ese celestito aguado */
-  --primary: oklch(0.65 0.17 200);
-  --primary-foreground: oklch(0.08 0 0);
-  /* Gris claro para textos secundarios */
-  --secondary: oklch(0.25 0 0);
-  --secondary-foreground: oklch(0.85 0 0);
-  /* Grises para elementos mutados - elegantes y sutiles */
-  --muted: oklch(0.18 0 0);
-  --muted-foreground: oklch(0.6 0 0);
-  /* Celeste más oscuro como acento */
-  --accent: oklch(0.58 0.15 195);
-  --accent-foreground: oklch(0.08 0 0);
+  /* Tema oscuro con Mercedes F1 celestito y capas de gris con buen contraste */
+  --background: oklch(0.13 0.008 240);
+  --foreground: oklch(0.96 0 0);
+  /* Tarjetas claramente diferenciadas del fondo */
+  --card: oklch(0.235 0.016 240);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.235 0.016 240);
+  --popover-foreground: oklch(0.96 0 0);
+  /* Celeste Mercedes F1 como color primario */
+  --primary: oklch(0.68 0.17 200);
+  --primary-foreground: oklch(0.11 0 0);
+  /* Superficie secundaria */
+  --secondary: oklch(0.29 0.016 240);
+  --secondary-foreground: oklch(0.93 0 0);
+  /* Elementos mutados */
+  --muted: oklch(0.27 0.014 240);
+  --muted-foreground: oklch(0.7 0 0);
+  /* Celeste acento */
+  --accent: oklch(0.62 0.15 195);
+  --accent-foreground: oklch(0.11 0 0);
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
-  /* Bordes gris sutil para elegancia */
-  --border: oklch(0.16 0 0);
-  --input: oklch(0.14 0 0);
-  --ring: oklch(0.65 0.17 200);
+  /* Bordes visibles y definidos */
+  --border: oklch(0.33 0.02 240);
+  --input: oklch(0.28 0.018 240);
+  --ring: oklch(0.68 0.17 200);
   --chart-1: oklch(0.65 0.17 200);
   --chart-2: oklch(0.58 0.15 195);
   --chart-3: oklch(0.72 0.12 200);
